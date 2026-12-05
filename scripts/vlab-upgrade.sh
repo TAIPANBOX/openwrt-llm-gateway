@@ -19,7 +19,7 @@ CHECKS='upgrade_ran_post_upgrade upgrade_made_the_account upgrade_restarted_the_
 if [ "${1:-}" = "--selftest" ]; then for c in $CHECKS; do echo "$c"; done; exit 0; fi
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
-FORGE=${FORGE:-yurii@192.168.1.10}
+FORGE=${FORGE:-forge-yurii}   # an ssh alias: forge has no fixed house-LAN address since 2026-12-05
 RD=/var/tmp/llmgw-router
 IMAGE=/home/yurii/vlab/images/openwrt-25.12.5-x86-64-generic-ext4-combined-efi.img
 OLD_APK=${OLD_APK:-}

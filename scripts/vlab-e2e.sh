@@ -14,7 +14,7 @@ set -u
 CHECKS='guest_cannot_reach_the_port lan_cannot_reach_the_model_box lan_reaches_the_model_through_the_gateway models_zone_has_no_internet'
 if [ "${1:-}" = "--selftest" ]; then for c in $CHECKS; do echo "$c"; done; exit 0; fi
 
-FORGE=${FORGE:-yurii@192.168.1.10}
+FORGE=${FORGE:-forge-yurii}   # an ssh alias: forge has no fixed house-LAN address since 2026-12-05
 RD=/home/yurii/llmgw-e2e
 VL="sudo /home/yurii/vlab/bin/vlab"
 REPO=$(cd "$(dirname "$0")/.." && pwd)

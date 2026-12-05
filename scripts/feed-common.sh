@@ -8,7 +8,7 @@
 # fetched for the image on either.
 
 FEED_SIGN_ON=${FEED_SIGN_ON:-local}
-FORGE=${FORGE:-yurii@192.168.1.10}
+FORGE=${FORGE:-forge-yurii}   # an ssh alias: forge has no fixed house-LAN address since 2026-12-05
 REPO=${REPO:-TAIPANBOX/openwrt-llm-gateway}
 RELEASE=${RELEASE:-25.12}
 BASE_URL=${BASE_URL:-https://taipanbox.github.io/openwrt-llm-gateway}
