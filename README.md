@@ -188,6 +188,8 @@ Settings, and turn on full trust for `llm-gateway house CA …`.
   rather than add to it, which suits a program that talks only to the gateway.
 - **curl**: `curl --cacert llm-gateway-ca.crt https://llm.lan:8760/health` prints `ok`.
 
+The LAN port accepts TLS 1.3 only (OpenSSL 1.1.1 and later, Go and current browsers all speak it), which keeps the hybrid post-quantum key exchange from being talked down to a classical one.
+
 Those three were run against the gateway's own TLS code under a fresh CA: each refused the
 certificate without the CA and accepted it with
 ([evidence](docs/evidence/ca-trust-clients-2026-11-01.txt)).

@@ -288,5 +288,5 @@ ranges, and under it the gateway's certificate (`tls.key` 0640 root:llm-gateway,
 before its end, and reissued when the LAN address changes, always under the same CA, so a device
 trusts the CA once. A new domain or gateway name needs a new CA, which the log says with both
 fingerprints. `llm-gateway cert` prints the CA and its SHA-256 fingerprint, and `client add` prints the
-fingerprint next to the key. TLS 1.2 is the floor. The loopback port stays plain HTTP: it never
+fingerprint next to the key. TLS 1.3 is the floor (both ends are ours, so a 1.2 client cannot be used to downgrade the hybrid X25519MLKEM768 key exchange). The loopback port stays plain HTTP: it never
 leaves the router, and the key is required on it too (invariant 1).

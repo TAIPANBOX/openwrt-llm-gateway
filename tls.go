@@ -112,8 +112,12 @@ func fingerprint(der []byte) string {
 	return strings.Join(parts, ":")
 }
 
+// serverTLSConfig is TLS 1.3 only: both ends are ours (the router and its
+// owner's clients), and 1.2 would let an active attacker pick a classical key
+// exchange over the hybrid X25519MLKEM768 that Go offers by default.
+// CurvePreferences is left alone on purpose.
 func serverTLSConfig(leaf tls.Certificate) *tls.Config {
-	return &tls.Config{MinVersion: tls.VersionTLS12, Certificates: []tls.Certificate{leaf}}
+	return &tls.Config{MinVersion: tls.VersionTLS13, Certificates: []tls.Certificate{leaf}}
 }
 
 func caCovers(ca *x509.Certificate, names []string, now time.Time) bool {
