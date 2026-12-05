@@ -66,8 +66,8 @@ func TestCertificatesAreCreatedOnceAndKeptPrivate(t *testing.T) {
 		t.Fatal("a second start issued a new certificate although the first one was still good")
 	}
 	cfg := serverTLSConfig(c2.Leaf)
-	if cfg.MinVersion != tls.VersionTLS12 {
-		t.Fatalf("TLS floor is %x, want TLS 1.2", cfg.MinVersion)
+	if cfg.MinVersion != tls.VersionTLS13 {
+		t.Fatalf("TLS floor is %x, want TLS 1.3", cfg.MinVersion)
 	}
 }
 
@@ -164,5 +164,61 @@ func TestLeafIsReissuedSilentlyUnderTheSameCA(t *testing.T) {
 	}
 	if err := verifyLeaf(t, c3, "192.168.50.1", later); err != nil {
 		t.Fatalf("the certificate for the new address does not verify: %v", err)
+	}
+}
+
+// The LAN port is an endpoint whose both ends are the router's and its
+// clients', so a TLS 1.2 client is refused: 1.2 would let an active attacker
+// pick a classical key exchange over the hybrid X25519MLKEM768 Go offers.
+func lanListener(t *testing.T) net.Listener {
+	t.Helper()
+	c, err := ensureCerts(t.TempDir(), houseNames, houseIPs, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	ln, err := tls.Listen("tcp", "127.0.0.1:0", serverTLSConfig(c.Leaf))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { ln.Close() })
+	go func() {
+		for {
+			conn, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer conn.Close()
+				conn.SetDeadline(time.Now().Add(5 * time.Second))
+				_ = conn.(*tls.Conn).Handshake()
+			}()
+		}
+	}()
+	return ln
+}
+
+func TestTheLANPortRefusesATLS12Client(t *testing.T) {
+	ln := lanListener(t)
+	d := &tls.Dialer{Config: &tls.Config{InsecureSkipVerify: true, MaxVersion: tls.VersionTLS12}, NetDialer: &net.Dialer{Timeout: 5 * time.Second}}
+	if c, err := d.Dial("tcp", ln.Addr().String()); err == nil {
+		c.Close()
+		t.Fatal("a TLS 1.2-only client was let in: an active attacker could pick a classical key exchange")
+	}
+}
+
+func TestTheLANPortNegotiatesTLS13WithTheHybridKeyExchange(t *testing.T) {
+	ln := lanListener(t)
+	d := &tls.Dialer{Config: &tls.Config{InsecureSkipVerify: true}, NetDialer: &net.Dialer{Timeout: 5 * time.Second}}
+	c, err := d.Dial("tcp", ln.Addr().String())
+	if err != nil {
+		t.Fatalf("a TLS 1.3 client is refused: %v", err)
+	}
+	defer c.Close()
+	st := c.(*tls.Conn).ConnectionState()
+	if st.Version != tls.VersionTLS13 {
+		t.Errorf("version %#x, want TLS 1.3", st.Version)
+	}
+	if st.CurveID != tls.X25519MLKEM768 {
+		t.Errorf("key exchange %v, want X25519MLKEM768", st.CurveID)
 	}
 }

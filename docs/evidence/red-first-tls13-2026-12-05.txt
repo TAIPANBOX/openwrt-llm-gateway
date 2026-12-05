@@ -1,0 +1,9 @@
+Red first for the TLS 1.3 floor, 2026-12-05. go1.27.4 darwin/arm64, tls.go with MinVersion TLS 1.2 (the code before the change):
+
+$ go test -count=1 -run 'TestTheLANPort' .
+--- FAIL: TestTheLANPortRefusesATLS12Client (0.03s)
+    tls_test.go:205: a TLS 1.2-only client was let in: an active attacker could pick a classical key exchange
+FAIL
+
+After MinVersion: tls.VersionTLS13 both TestTheLANPortRefusesATLS12Client and
+TestTheLANPortNegotiatesTLS13WithTheHybridKeyExchange pass (CurveID X25519MLKEM768).

@@ -201,6 +201,13 @@ Language: Go, stdlib only. Testing tier: T3 (authorization decisions whose failu
 - `scripts/gate-feed.sh` and `scripts/teeth-feed.sh`: the signed feed, in the pinned container on
   the Mac's Docker (forge with `FEED_SIGN_ON=forge`), run by `scripts/publish-feed.sh` before every
   push; `scripts/vlab-feed.sh`: the feed on a real router, in vlab on forge.
+22. **The LAN port's own TLS is 1.3 only.** Both ends are ours (the router and its owner's clients), so
+    a TLS 1.2 client is refused, which keeps an active attacker from talking the hybrid X25519MLKEM768
+    that Go offers by default down to a classical key exchange. `CurvePreferences` is never set. The
+    loopback port stays plain HTTP and there is no outbound TLS here.
+    (test: `TestTheLANPortRefusesATLS12Client`, `TestTheLANPortNegotiatesTLS13WithTheHybridKeyExchange`,
+    `TestCertificatesAreCreatedOnceAndKeptPrivate`; gate: the same tests, planted with a TLS 1.2 floor in
+    `scripts/gates-have-teeth.sh`)
 
 ## Releasing
 

@@ -342,5 +342,12 @@ dump "$UP"; sed -i.bak '/llm-gateway.json/d' "$TMP/dump.txt"; expect "red:the pa
 rm "$TMP/dump.txt"; expect nothing "package scripts: no dump" $PS "$TMP/dump.txt"
 echo "package: {}" > "$TMP/dump.txt"; expect nothing "package scripts: a dump with no scripts" $PS "$TMP/dump.txt"
 
+# The LAN port is TLS 1.3 only: the planted fault is the old TLS 1.2 floor.
+T13=TestTheLANPortRefusesATLS12Client
+fresh; expect green "tls13: as written" sh -c "$(KT $T13)"
+fresh; sed -i.bak 's/MinVersion: tls.VersionTLS13/MinVersion: tls.VersionTLS12/' "$TMP/r/tls.go"
+grep -q 'MinVersion: tls.VersionTLS12' "$TMP/r/tls.go" || { echo "BAD  the TLS 1.2 plant did not apply"; exit 1; }
+expect "red:a TLS 1.2-only client was let in" "tls13: a TLS 1.2 floor" sh -c "$(KT $T13)"
+
 echo "teeth: $pass ok, $bad bad"
 [ $bad = 0 ]

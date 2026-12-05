@@ -16,7 +16,14 @@ Feature: the gateway speaks HTTPS on the LAN under a CA of the router's own
     When the gateway starts
     Then a CA and a certificate for llm.lan and the LAN address exist
     And the CA's key is readable by root only, and the certificate's by root and the gateway's group
-    And the LAN port answers HTTPS only, from TLS 1.2 up
+    And the LAN port answers HTTPS only, from TLS 1.3 up
+
+  # bound to: TestTheLANPortRefusesATLS12Client, TestTheLANPortNegotiatesTLS13WithTheHybridKeyExchange
+  Scenario: the LAN port accepts TLS 1.3 only, with the hybrid key exchange
+    Given a client that offers only TLS 1.2
+    When it connects to the LAN port
+    Then the handshake is refused
+    And a client that offers TLS 1.3 gets through with X25519MLKEM768
 
   # bound to: TestHouseCACannotVouchForOtherNames
   Scenario: the router's CA cannot vouch for any other site
