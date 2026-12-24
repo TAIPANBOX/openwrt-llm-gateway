@@ -211,16 +211,18 @@ It has run that way on a GL.iNet Flint 2 ([evidence](docs/evidence/flint2-hermes
 
 ## The OpenWrt family
 
-Packages that run on the OpenWrt router itself:
+Packages that run on the OpenWrt router itself. Each works alone.
 
 - [hermes-openwrt](https://github.com/TAIPANBOX/hermes-openwrt): Hermes Agent as a native OpenWrt
-  service (apk, procd, UCI, no Docker), with a LuCI page and Telegram; changes with a high impact
-  wait until you approve them.
-- [openwrt-mcp](https://github.com/TAIPANBOX/openwrt-mcp): an MCP server on the router, six generic
-  tools over ubus, standing-policy authorisation, and config changes with an armed rollback timer.
+  service, no Docker, with a LuCI page and Telegram.
+- [openwrt-mcp](https://github.com/TAIPANBOX/openwrt-mcp): an MCP server on the router: sixteen
+  tools under standing policies, and config changes that roll back unless confirmed.
+- [openwrt-llm-gateway](https://github.com/TAIPANBOX/openwrt-llm-gateway): the house's model servers
+  behind one name on the router, with a key per device.
 - [rollcall](https://github.com/TAIPANBOX/rollcall): the routers of one site watch each other and
-  report incidents through whichever of them is still online.
-- llm-gateway, this repository: the house's model servers behind one name on the router.
+  report an outage through whichever of them is still online.
+- [netryx](https://github.com/TAIPANBOX/netryx): a home network console: which device went where,
+  and rules, time limits and quarantine for it.
 
 ## How it is checked
 
@@ -236,4 +238,4 @@ apk, with the key, without it, with another key and with a damaged package
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE). To report a vulnerability: [SECURITY.md](SECURITY.md).
