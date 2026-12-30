@@ -133,3 +133,8 @@ On 2026-11-01, on trial builds (`FEED_TRIAL=1`) from the packages of this reposi
 - the r1 package of CI run 41319092329, installed in the same lab, put `/usr/bin/llm-gateway`,
   `/etc/init.d/llm-gateway` and `/etc/config/llm-gateway` on the router as `65534:65534`; the
   feed serves r2, with every entry root's ([evidence](evidence/red-first-feed-2026-11-01.txt)).
+
+On 2026-12-30 `publish-feed.sh` published 0.1.0-r5 from the packages of CI run 52754373576 (main 9a2051d):
+`gate-feed.sh` passed all 5 checks, `teeth-feed.sh` held all 12 teeth, and `vlab-feed.sh` passed all 5 on
+OpenWrt 25.12.5 before the push. The same checks (`e2e/feed-checks.sh`) passed in the `openwrt/rootfs`
+container of 25.12.7. GitHub Pages served the key and the 4 indexes byte for byte as signed.

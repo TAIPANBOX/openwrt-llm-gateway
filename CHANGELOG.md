@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: 0.1.0-r5
+## 0.1.0-r5, released 2026-12-30
 
 ### Changed
 
