@@ -1,6 +1,6 @@
 # openwrt-llm-gateway: design
 
-Status: released 2026-11-01, the current release 0.1.0-r4 since 2026-11-07, in its own signed apk feed ([FEED.md](FEED.md)).
+Status: released 2026-11-01, the current release 0.1.0-r5 since 2026-12-30, in its own signed apk feed ([FEED.md](FEED.md)).
 The package and the binary are `llm-gateway`.
 
 Provenance: anything unmarked is `@claude` (my reading or plan, re-check before relying on it).
