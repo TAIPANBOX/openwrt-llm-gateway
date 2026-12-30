@@ -17,7 +17,8 @@ ARCH=${3:-aarch64_cortex-a53}
 # owners would be a second package under one name.
 # r3: `llm-gateway prepare`, the account, the journal under /var/run, post-upgrade, the ntp hook.
 # r4: the daemon runs as its own user, in a jail, with no capability and its own seccomp filter.
-PKGREL=${PKGREL:-4}
+# r5: TLS 1.3 only on the LAN port, and Go 1.27.4 for GO-2026-6859.
+PKGREL=${PKGREL:-5}
 PKG=llm-gateway
 # procd-ujail: the init script's requirejail means no jail, no start. ca-bundle: the jail mounts
 # /etc/ssl/certs, and ujail refuses a mount of what is not there.

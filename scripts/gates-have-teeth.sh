@@ -296,7 +296,7 @@ dump() { # post-upgrade's text
 # ADB block, size: 1452, compat: 0, ver: 0
 info:
   name: llm-gateway
-  version: 0.1.0-r4
+  version: 0.1.0-r5
   depends: # 5 items
     - ca-bundle
     - jsonfilter

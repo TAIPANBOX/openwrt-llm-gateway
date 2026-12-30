@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: 0.1.0-r5
+
+### Changed
+
+- The LAN port accepts TLS 1.3 only; r4 also took TLS 1.2. A device or program that speaks nothing newer
+  than TLS 1.2 no longer connects. OpenSSL 1.1.1 and later, Go and current browsers speak 1.3. The hybrid
+  post-quantum key exchange X25519MLKEM768 can no longer be talked down to a classical one.
+- Built with Go 1.27.4, for GO-2026-6859.
+
 ## 0.1.0-r4, released 2026-11-07
 
 The daemon loses root.
